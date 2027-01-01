@@ -4,8 +4,8 @@
 
 set -e
 
-# Get file path from TOOL_INPUT (JSON format)
-FILE_PATH=$(echo "$TOOL_INPUT" | jq -r '.file_path // empty' 2>/dev/null)
+# The tool call arrives as JSON on stdin
+FILE_PATH=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
 
 # Skip if no file path or not a Go file
 if [ -z "$FILE_PATH" ] || [[ ! "$FILE_PATH" =~ \.go$ ]]; then
