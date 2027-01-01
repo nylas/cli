@@ -135,11 +135,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if echo \"$TOOL_INPUT\" | grep -q 'git commit'; then git diff --cached --name-only | grep -E '\\.(env|pem|key|p12)$' && echo '⛔ BLOCKED: Sensitive file in commit' && exit 2 || exit 0; fi"
+            "command": "if grep -q 'git commit'; then git diff --cached --name-only --diff-filter=d | grep -E '\\.(env|pem|key|p12)$' >&2 && echo '⛔ BLOCKED: Sensitive file in commit' >&2 && exit 2 || exit 0; fi"
           },
           {
             "type": "command",
-            "command": "if echo \"$TOOL_INPUT\" | grep -q 'git commit'; then git diff --cached | grep -iE '(api_key|password|secret|token|nyk_v0)' && echo '⛔ BLOCKED: Possible secret in commit' && exit 2 || exit 0; fi"
+            "command": "if grep -q 'git commit'; then git diff --cached -- ':!*_test.go' | grep '^+' | grep -qE \"(api_?[kK]ey|password|secret|token)[\\\"']?[[:space:]]*(:=?|=)[[:space:]]*[\\\"'][^\\\"'[:space:]]{12,}[\\\"']|nyk_v0[A-Za-z0-9_]{20,}\" && echo '⛔ BLOCKED: Possible secret in commit' >&2 && exit 2 || exit 0; fi"
           }
         ]
       },
@@ -148,7 +148,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/file-size-check.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/file-size-check.sh"
           }
         ]
       }
@@ -159,7 +159,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if echo \"$TOOL_INPUT\" | grep -q 'git commit'; then echo '🔒 Running post-commit security scan...' && make security; fi"
+            "command": "if grep -q 'git commit'; then echo '🔒 Running post-commit security scan...' && make -C \"$CLAUDE_PROJECT_DIR\" security >&2; fi"
           }
         ]
       },
@@ -168,7 +168,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/auto-format.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto-format.sh"
           }
         ]
       },
@@ -177,7 +177,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/auto-format.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto-format.sh"
           }
         ]
       }

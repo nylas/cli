@@ -98,10 +98,13 @@ Add to the `"hooks"` section in `.claude/settings.json`:
 3. **Hook errors:** Check `~/.claude/logs/`
 4. **Exit codes:** 0 = pass, 2 = block
 
+## Hook Input
+
+Claude Code sends the tool call to a hook as JSON on stdin (`.tool_input.command`, `.tool_input.file_path`).
+
 ## Environment Variables
 
 | Variable | Available In |
 |----------|-------------|
 | `CLAUDE_USER_PROMPT` | UserPromptSubmit |
 | `CLAUDE_TOOL_OUTPUT` | SubagentStop, PostToolUse |
-| `TOOL_INPUT` | PreToolUse |
